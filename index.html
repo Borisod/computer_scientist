@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карточки по темам</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Учебные карточки</h1>
+      <p>
+        Добавляйте карточки с темами, открывайте задачи/вопросы и показывайте ответы
+        по кнопке.
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="panel form-panel">
+        <h2>Новая карточка</h2>
+        <form id="card-form">
+          <label>
+            Тема
+            <input
+              id="topic"
+              name="topic"
+              type="text"
+              placeholder="Например: Алгоритмы"
+              required
+            />
+          </label>
+
+          <label>
+            Задача или вопрос
+            <textarea
+              id="question"
+              name="question"
+              placeholder="Введите условие задачи или вопрос"
+              rows="4"
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            Ответ
+            <textarea
+              id="answer"
+              name="answer"
+              placeholder="Введите ответ"
+              rows="4"
+              required
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary">Добавить карточку</button>
+        </form>
+      </section>
+
+      <section class="panel cards-panel">
+        <div class="cards-header">
+          <h2>Мои карточки</h2>
+          <button id="clear-all" class="btn-secondary">Очистить всё</button>
+        </div>
+        <div id="cards-grid" class="cards-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog id="card-dialog" class="card-dialog">
+      <article>
+        <h3 id="dialog-topic"></h3>
+        <section>
+          <h4>Задача / вопрос</h4>
+          <p id="dialog-question"></p>
+        </section>
+        <section>
+          <h4>Ответ</h4>
+          <p id="dialog-answer" hidden></p>
+          <button id="show-answer" class="btn-primary">Показать ответ</button>
+        </section>
+        <menu>
+          <button id="delete-card" class="btn-danger">Удалить карточку</button>
+          <button id="close-dialog" class="btn-secondary">Закрыть</button>
+        </menu>
+      </article>
+    </dialog>
+
+    <template id="empty-state-template">
+      <div class="empty-state">
+        Пока карточек нет. Добавьте первую тему в форме слева.
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
